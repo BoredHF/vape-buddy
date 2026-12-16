@@ -1,5 +1,7 @@
 # vape-buddy
 
+![The vape-buddy critter taking a hit of grape, then a double hit of watermelon with rainbow smoke](media/vape-buddy.gif)
+
 A Claude Code mod: a little pixel critter sits above your prompt and hits its vape every time you send a prompt or Claude runs a tool. A nicotine meter fills as it goes and wears off when things go quiet.
 
 ## Install
