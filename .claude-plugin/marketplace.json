@@ -1,0 +1,13 @@
+{
+  "name": "vape-buddy",
+  "owner": {
+    "name": "BoredHF"
+  },
+  "plugins": [
+    {
+      "name": "vape-buddy",
+      "source": "./"
+    }
+  ],
+  "description": "A pixel critter above the Claude Code prompt that vapes on every tool call"
+}

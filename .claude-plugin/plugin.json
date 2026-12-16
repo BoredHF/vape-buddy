@@ -1,0 +1,9 @@
+{
+  "name": "vape-buddy",
+  "version": "0.1.0",
+  "description": "A pixel critter above the prompt that hits its vape on every tool call, with a nicotine meter and custom flavors",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "BoredHF"
+  }
+}
