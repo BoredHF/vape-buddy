@@ -122,9 +122,10 @@ export function step(anim: Anim, cols: number, rand: () => number): Anim {
 type Mouth = { x: number; y: number }
 type Px = (Rgb | null)[][]
 
-const BODY = 0xd77757
-const EYE = 0x1c1410
-const MOUTH = 0x4a1c12
+const BODY = 0x5bc0eb // sky blue: the buddy's own colour
+const EYE = 0x14213d
+const CHEEK = 0xff8fab
+const MOUTH = 0x3a1430
 const MOUTHPIECE = 0x5b6270
 const SICK = 0x6fcf4a
 
@@ -161,24 +162,41 @@ function eyesOf(anim: Anim, nic: number): Eyes {
   return nic >= 50 ? 'heavy' : 'open'
 }
 
+/** A round blob: dome top (rows 0-1), body (2-6), two wide feet (7). */
+const BLOB: readonly (readonly [y: number, x0: number, x1: number])[] = [
+  [0, 3, 6],
+  [1, 1, 8],
+  [2, 0, 9],
+  [3, 0, 9],
+  [4, 0, 9],
+  [5, 0, 9],
+  [6, 1, 8],
+]
+
 function drawCritter(px: Px, bx: number, anim: Anim, nic: number): void {
   const sick = nic >= 75 ? ((nic - 75) / 25) * 0.7 : 0
   const main = mix(BODY, SICK, sick)
-  const light = mix(main, 0xffffff, 0.18)
-  const shade = mix(main, 0x000000, 0.2)
+  const light = mix(main, 0xffffff, 0.28)
+  const shade = mix(main, 0x000000, 0.22)
 
-  for (let y = 1; y <= 6; y++) {
-    const c = y === 1 ? light : y === 6 ? shade : main
-    for (let x = 0; x < 10; x++) put(px, bx + x, y, c)
+  for (const [y, x0, x1] of BLOB) {
+    const c = y === 0 ? light : y === 6 ? shade : main
+    for (let x = x0; x <= x1; x++) put(px, bx + x, y, c)
   }
-  for (const x of [1, 3, 6, 8]) put(px, bx + x, 7, shade)
+  put(px, bx + 2, 1, light) // shine on the dome
+  put(px, bx + 3, 1, light)
+  for (const x of [1, 2, 7, 8]) put(px, bx + x, 7, mix(shade, 0x000000, 0.15)) // feet
 
   put(px, bx + 10, 4, main) // right arm
   const arm = anim.phase === 'inhale' ? null : anim.phase === 'idle' || anim.phase === 'exhale' ? 4 : 5
   if (arm !== null) put(px, bx - 1, arm, main)
+
+  const cheek = mix(CHEEK, main, 0.25 + sick * 0.5)
   if (anim.phase === 'inhale') {
-    put(px, bx + 2, 6, mix(shade, 0x000000, 0.15))
-    put(px, bx + 3, 6, mix(shade, 0x000000, 0.15))
+    for (const x of [0, 1, 8, 9]) put(px, bx + x, 4, cheek) // puffed cheeks
+  } else {
+    put(px, bx + 1, 4, cheek)
+    put(px, bx + 8, 4, cheek)
   }
 
   const eyes = eyesOf(anim, nic)
